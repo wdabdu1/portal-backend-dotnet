@@ -131,7 +131,11 @@ public static class AppRoles
     // a deliberately different set from the general BankDuesEditors above.
     public const string PayBankDuesUsers = IpUser + "," + IpSupervisor + "," + Treasury + "," + CorpFinance + "," + SuperUser;
 
-    public const string LogisticsEditors = LogisticsOfficer + "," + SuperUser;
+    // Warehouse allocation, truck loading / allocation and truck movements.
+    // Coordinator is included: they work the same Logistics box queue and
+    // own the Internal / External truck decision, but were previously
+    // rejected (HTTP 403 -> "Could not save allocation.") on every write here.
+    public const string LogisticsEditors = LogisticsOfficer + "," + Coordinator + "," + SuperUser;
 
     // Logistics master data: Drivers, Trucks, Warehouses, Logistics Cities,
     // External Transporters. Coordinator edits these from "Logistics - Settings";
